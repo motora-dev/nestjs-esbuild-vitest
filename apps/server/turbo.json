@@ -1,0 +1,22 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "cache": true,
+      "outputs": ["dist/**", "tsconfig.build.tsbuildinfo"]
+    },
+    "lint": {
+      "cache": true,
+      "env": ["DATABASE_URL", "PORT"]
+    },
+    "lint:fix": {
+      "cache": false,
+      "env": ["DATABASE_URL", "PORT"]
+    },
+    "tsc": {
+      "cache": true,
+      "outputs": ["./.tsbuildinfo/build.tsbuildinfo", "./.tsbuildinfo/spec.tsbuildinfo"]
+    }
+  }
+}

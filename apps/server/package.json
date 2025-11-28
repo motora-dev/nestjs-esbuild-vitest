@@ -1,0 +1,72 @@
+{
+  "name": "@monorepo/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf .tsbuildinfo .turbo coverage dist node_modules",
+    "build": "node esbuild.config.mjs",
+    "start": "node esbuild.config.mjs --watch --debug",
+    "start:prd": "node dist/main.js",
+    "check-all": "pnpm lint && pnpm format && pnpm tsc && pnpm test",
+    "format": "prettier --check \"src/**/*.ts\"",
+    "format:fix": "prettier --write \"src/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\" --config eslint.config.mjs",
+    "lint:fix": "pnpm lint --fix",
+    "tsc": "pnpm tsc:build && pnpm tsc:test",
+    "tsc:build": "tsc --noEmit --project tsconfig.build.json",
+    "tsc:test": "tsc --noEmit --project tsconfig.spec.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:e2e": "vitest run --project e2e",
+    "test:coverage": "vitest run --project unit --coverage"
+  },
+  "dependencies": {
+    "@monorepo/database": "workspace:*",
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/cqrs": "^11.0.3",
+    "@nestjs/platform-express": "catalog:",
+    "@prisma/adapter-pg": "^7.0.0",
+    "@prisma/client": "catalog:",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@monorepo/eslint-config": "workspace:*",
+    "@monorepo/typescript-config": "workspace:*",
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "catalog:",
+    "@swc/core": "^1.15.3",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.7",
+    "@types/supertest": "^6.0.2",
+    "@vitest/coverage-v8": "catalog:",
+    "esbuild": "^0.27.0",
+    "eslint": "catalog:",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-prettier": "^5.2.2",
+    "globals": "^16.0.0",
+    "prettier": "catalog:",
+    "rimraf": "catalog:",
+    "source-map-support": "^0.5.21",
+    "supertest": "^7.0.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.20.0",
+    "unplugin-swc": "^1.5.9",
+    "vitest": "catalog:"
+  },
+  "lint-staged": {
+    "src/**/*.ts": [
+      "prettier --write",
+      "eslint --fix --config eslint.config.mjs"
+    ]
+  },
+  "volta": {
+    "extends": "../../package.json"
+  }
+}
